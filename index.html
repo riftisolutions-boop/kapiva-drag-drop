@@ -178,6 +178,52 @@
   #confetti{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 
   .notrans *{transition:none!important}
+  /* ---------- registration form + on-screen keyboard ---------- */
+  #reg{position:fixed;inset:0;z-index:100;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s;
+    background:rgba(40,38,20,.28);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+  #reg.show{opacity:1;visibility:visible;transition:opacity .5s var(--ease),visibility 0s}
+  #regStage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1))}
+  .regcard{position:absolute;left:50%;top:190px;width:1080px;transform:translateX(-50%) translateY(30px);opacity:0;
+    background:#fffdf9;border-radius:40px;padding:40px 56px 34px;box-shadow:0 40px 90px rgba(50,40,10,.28);
+    transition:top .5s var(--ease),transform .6s var(--ease),opacity .5s}
+  #reg.show .regcard{transform:translateX(-50%);opacity:1}
+  #reg.kb .regcard{top:34px}
+  .regcard .eyebrow{display:flex;align-items:center;gap:16px;font-weight:800;letter-spacing:.06em;font-size:20px}
+  .regcard .eyebrow i{flex:1;height:3px;background:var(--green);border-radius:2px}
+  .regcard h2{margin:12px 0 4px;font-size:50px;font-weight:800;line-height:1.05}
+  .regcard .sub{margin:0 0 24px;font-size:23px;color:#444}
+  .regcard .sub b{color:var(--green)}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+  .f{display:block;position:relative}
+  .f span{display:block;font-size:17px;font-weight:700;letter-spacing:.08em;color:#666;text-transform:uppercase;margin:0 0 7px 4px}
+  .f input{width:100%;height:72px;border-radius:18px;border:2px solid #e3d8c2;background:#fffaf1;padding:0 22px;
+    font:inherit;font-size:28px;font-weight:600;color:var(--ink);outline:none;user-select:text;-webkit-user-select:text;transition:border-color .2s,box-shadow .2s}
+  .f input::placeholder{color:#bdb19a;font-weight:500}
+  .f input:focus{border-color:var(--green);box-shadow:0 0 0 5px rgba(93,122,6,.16);background:#fff}
+  .f.err input{border-color:var(--red);box-shadow:0 0 0 5px rgba(214,75,58,.12);animation:badShake .4s}
+  .f em{display:block;height:20px;margin:5px 0 0 6px;font-style:normal;font-size:16px;font-weight:600;color:var(--red)}
+  .acts{display:flex;gap:20px;justify-content:flex-end;align-items:center;margin-top:6px}
+  .acts .note{margin-right:auto;font-size:16px;color:#8a8170;max-width:430px;line-height:1.3}
+  .btn{height:76px;padding:0 44px;border-radius:999px;font-size:28px;font-weight:800;transition:transform .15s}
+  .btn:active{transform:scale(.96)}
+  .btn.p{background:var(--green);color:#fff;box-shadow:0 12px 26px rgba(93,122,6,.32)}
+  .btn.s{background:#fff;color:var(--green);box-shadow:inset 0 0 0 3px var(--green)}
+  .btn.busy{opacity:.7;pointer-events:none}
+  #kb{position:absolute;left:50%;bottom:22px;transform:translate(-50%,130%);transition:transform .45s var(--ease);
+    background:rgba(255,253,248,.96);border-radius:32px;padding:16px;box-shadow:0 24px 60px rgba(40,30,10,.3);display:flex;flex-direction:column;gap:10px}
+  #reg.kb #kb{transform:translate(-50%,0)}
+  #kb.alpha{width:1560px} #kb.num{width:620px}
+  #kb .r{display:flex;gap:10px;justify-content:center}
+  #kb .k{flex:1;height:76px;border-radius:16px;background:#f3ecdf;font-size:32px;font-weight:600;color:var(--ink);box-shadow:0 3px 0 #ddd1b8;transition:background .1s,transform .1s}
+  #kb .k.down{background:var(--green);color:#fff;transform:translateY(2px);box-shadow:none}
+  #kb .k.w{flex:1.6;font-size:24px} #kb .k.sp{flex:5;font-size:22px;color:#777} #kb .k.go{flex:2.2;background:var(--green);color:#fff;font-size:26px;font-weight:800;box-shadow:0 3px 0 var(--green-d)}
+  #kb .k.on{background:#dfe8b8}
+  #newPlayer{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:5;background:rgba(255,255,255,.85);color:var(--green);
+    font-weight:700;font-size:clamp(13px,1.3vw,22px);padding:.5em 1.3em;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(93,122,6,.5),0 6px 18px rgba(0,0,0,.08)}
+  #toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,30px);opacity:0;z-index:200;background:#1f2a0a;color:#fff;font-weight:600;
+    font-size:20px;padding:14px 28px;border-radius:999px;transition:opacity .3s,transform .3s;pointer-events:none}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
   #loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--cream);z-index:999;transition:opacity .6s}
   #loader i{width:64px;height:64px;border-radius:50%;border:6px solid #e7dcc4;border-top-color:var(--green);animation:spin 1s linear infinite}
   #loader.done{opacity:0;pointer-events:none}
@@ -189,11 +235,36 @@
 <section class="screen" id="s-home">
   <div class="frame" id="f-home"><img class="slide" alt="" src="assets/screens/home.webp">
     <button class="hot startbtn" id="btnStart" aria-label="Start Game"></button>
+    <button class="hot" id="adminHot" aria-label="Staff: hold to export registrations"></button>
   </div>
 </section>
 
+<div id="reg" aria-hidden="true">
+  <div id="regStage">
+    <form class="regcard" id="regForm" autocomplete="off" novalidate>
+      <div class="eyebrow">SCIENCE OF <i></i></div>
+      <h2>Before you play</h2>
+      <p class="sub">Tell us a little about yourself to take part and <b>win a small goodie from Kapiva.</b></p>
+      <div class="fields">
+        <label class="f"><span>Full name</span><input name="name" type="text" maxlength="60" placeholder="Your name" autocapitalize="words" spellcheck="false"><em></em></label>
+        <label class="f"><span>Contact number</span><input name="phone" type="text" maxlength="15" inputmode="tel" placeholder="10-digit mobile number"><em></em></label>
+        <label class="f"><span>Email</span><input name="email" type="text" maxlength="100" inputmode="email" placeholder="name@example.com" autocapitalize="off" spellcheck="false"><em></em></label>
+        <label class="f"><span>Location</span><input name="location" type="text" maxlength="60" placeholder="City" autocapitalize="words" spellcheck="false"><em></em></label>
+      </div>
+      <div class="acts">
+        <p class="note">By continuing you agree to share these details with Kapiva.</p>
+        <button type="button" class="btn s" id="regBack">Back</button>
+        <button type="submit" class="btn p" id="regGo">Let’s Play&nbsp; ▶</button>
+      </div>
+    </form>
+    <div id="kb" class="alpha"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
 <section class="screen" id="s-choose">
   <div class="frame" id="f-choose"><img class="slide" alt="" src="assets/screens/choose.webp"></div>
+  <button id="newPlayer">⟵ New player</button>
 </section>
 
 <section class="screen" id="s-game">
@@ -286,6 +357,9 @@ const CARDS = {shilajit:[45,290,560,267],cholest:[621,290,532,267],liver:[1170,2
 
 /* ---------------- helpers ---------------- */
 const $ = s => document.querySelector(s);
+const Q = new URLSearchParams(location.search);
+const DEBUG = Q.has('p') || Q.has('go');   // QA shortcuts never write to the database
+let player = null, regOpen = false;
 const rnd = (a,b) => a + Math.random()*(b-a);
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
 const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
@@ -336,7 +410,8 @@ function show(id){
 let idleT = 0;
 function resetIdle(){
   clearTimeout(idleT);
-  if(current && current.id!=='s-home' && !game.running) idleT = setTimeout(()=>{ stopGame(); show('home'); }, IDLE_RESET_MS);
+  if(current && (current.id!=='s-home' || regOpen) && !game.running)
+    idleT = setTimeout(()=>{ stopGame(); closeReg(); player = null; show('home'); }, IDLE_RESET_MS);
 }
 document.addEventListener('pointerdown', () => { audio(); resetIdle(); }, true);
 document.addEventListener('contextmenu', e => e.preventDefault());
@@ -349,8 +424,169 @@ $('#btnStart').addEventListener('click', () => {
   SFX.tap();
   const d = document.documentElement;
   if(!document.fullscreenElement && d.requestFullscreen && !/[?&]nofs/.test(location.search)) d.requestFullscreen().catch(()=>{});
-  show('choose');
+  if(Q.has('noreg')) show('choose'); else openReg();
 });
+$('#newPlayer').addEventListener('click', () => { SFX.tap(); player = null; show('home'); });
+
+/* ---------------- registration + data capture ---------------- */
+// Entries go to the Firebase Realtime Database over REST. Every write is queued in localStorage
+// first, so nothing is lost if the venue Wi-Fi drops; the queue retries until it is delivered.
+const DB_URL = 'https://kapiva-drag-drop-default-rtdb.asia-southeast1.firebasedatabase.app';
+const store = {
+  get(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const DEVICE = store.get('kdev', null) || (() => { const d = 'kiosk-' + uid(); store.set('kdev', d); return d; })();
+
+function enqueue(path, data){
+  const q = store.get('kq', []); q.push({path, data}); store.set('kq', q);
+  const a = store.get('karch', {players:[], plays:[]});            // local archive for CSV export
+  (path.startsWith('players/') ? a.players : a.plays).push({id:path.split('/')[1], ...data, createdAt:Date.now()});
+  store.set('karch', a);
+  flush();
+}
+let flushing = false;
+async function flush(){
+  if(flushing) return; flushing = true;
+  try{
+    for(;;){
+      const q = store.get('kq', []); if(!q.length) break;
+      const {path, data} = q[0];
+      let res;
+      try{ res = await fetch(`${DB_URL}/${path}.json`, {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)}); }
+      catch(e){ break; }                                         // offline: retry later
+      if(!res.ok && (res.status >= 500 || res.status === 429)) break;
+      if(!res.ok) console.warn('Rejected by database rules', res.status, path);
+      const cur = store.get('kq', []); cur.shift(); store.set('kq', cur);
+    }
+  } finally { flushing = false; }
+}
+setInterval(flush, 15000); addEventListener('online', flush); setTimeout(flush, 1500);
+
+function savePlayer(d){
+  const id = uid();
+  enqueue(`players/${id}`, {...d, createdAt:{'.sv':'timestamp'}, localTime:new Date().toString().slice(0, 24), device:DEVICE});
+  return {id, ...d};
+}
+function savePlay(){
+  if(!player || DEBUG) return;
+  const P = game.P;
+  enqueue(`plays/${uid()}`, {
+    playerId:player.id, name:player.name, product:game.pid, productName:P.title,
+    score:game.caught.length, total:game.correct.size, wrongCount:game.wrong.length,
+    wrongPicks:game.wrong.map(name).join(', '), missed:P.ings.filter(i=>!game.caught.includes(i)).map(name).join(', '),
+    createdAt:{'.sv':'timestamp'}, localTime:new Date().toString().slice(0, 24), device:DEVICE,
+  });
+}
+
+/* form + on-screen keyboard (touch screens get our own keyboard; the OS one is suppressed) */
+const TOUCH_KB = Q.has('kb') ? Q.get('kb') === '1' : matchMedia('(any-pointer: coarse)').matches;
+const reg = $('#reg'), form = $('#regForm'), kb = $('#kb');
+const inputs = [...form.querySelectorAll('input')];
+if(TOUCH_KB) inputs.forEach(i => i.setAttribute('inputmode', 'none'));
+let activeIn = null, shiftOn = false;
+const KEYS = {
+  alpha:[[...'1234567890'],[...'qwertyuiop'],[...'asdfghjkl'],['SHIFT',...'zxcvbnm','BACK'],['@','.','-','_','SPACE','.com','NEXT']],
+  num:[['1','2','3'],['4','5','6'],['7','8','9'],['+','0','BACK'],['NEXT']],
+};
+const caps = () => { if(!activeIn) return false; if(shiftOn) return true;
+  const v = activeIn.value; return (activeIn.name==='name' || activeIn.name==='location') && (!v || v.endsWith(' ')); };
+function drawKb(){
+  const type = activeIn?.name === 'phone' ? 'num' : 'alpha', up = caps();
+  const last = activeIn === inputs[inputs.length-1];
+  const lab = k => k==='SHIFT' ? '⇧' : k==='BACK' ? '⌫' : k==='SPACE' ? 'space' : k==='NEXT' ? (last ? 'Done ✓' : 'Next →') : (up && k.length===1 ? k.toUpperCase() : k);
+  const cls = k => k==='SPACE' ? 'sp' : k==='NEXT' ? 'go' : (k==='SHIFT' ? 'w'+(shiftOn?' on':'') : k==='BACK' || k==='.com' ? 'w' : '');
+  kb.className = type;
+  kb.innerHTML = KEYS[type].map(r => `<div class="r">${r.map(k => `<button type="button" class="k ${cls(k)}" data-k="${k}">${lab(k)}</button>`).join('')}</div>`).join('');
+}
+function typeKey(k){
+  const i = activeIn; if(!i) return;
+  const s = i.selectionStart ?? i.value.length, e = i.selectionEnd ?? s;
+  if(k === 'SHIFT'){ shiftOn = !shiftOn; }
+  else if(k === 'NEXT'){ const n = inputs[inputs.indexOf(i)+1]; if(n) activate(n); else form.requestSubmit(); return; }
+  else if(k === 'BACK'){ if(s !== e) i.setRangeText('', s, e, 'end'); else if(s > 0) i.setRangeText('', s-1, s, 'end'); }
+  else {
+    let t = k === 'SPACE' ? ' ' : k; if(t.length === 1 && caps()) t = t.toUpperCase();
+    if(i.value.length - (e-s) + t.length > i.maxLength) return;
+    i.setRangeText(t, s, e, 'end'); shiftOn = false;
+  }
+  i.dispatchEvent(new Event('input', {bubbles:true}));
+  drawKb();
+}
+kb.addEventListener('pointerdown', e => {
+  e.preventDefault();                                   // keep focus in the field
+  const b = e.target.closest('.k'); if(!b) return;
+  b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 110);
+  tone(900, .03, {vol:.04}); typeKey(b.dataset.k);
+});
+function activate(i){
+  if(activeIn !== i) shiftOn = false;
+  activeIn = i;
+  if(document.activeElement !== i) i.focus();
+  if(TOUCH_KB){ reg.classList.add('kb'); drawKb(); }
+}
+form.addEventListener('focusin', e => { if(e.target.tagName === 'INPUT') activate(e.target); });
+inputs.forEach(i => i.addEventListener('pointerdown', () => activate(i)));
+form.addEventListener('input', e => { const f = e.target.closest('.f'); f.classList.remove('err'); f.querySelector('em').textContent = ''; });
+// tapping the dimmed backdrop hides the keyboard
+reg.addEventListener('pointerdown', e => { if(e.target === reg || e.target.id === 'regStage'){ document.activeElement?.blur(); reg.classList.remove('kb'); } });
+
+function validate(){
+  const v = Object.fromEntries(inputs.map(i => [i.name, i.value.trim().replace(/\s+/g, ' ')]));
+  const digits = v.phone.replace(/\D/g, '');
+  const phone = digits.length===12 && digits.startsWith('91') ? digits.slice(2) : digits.length===11 && digits.startsWith('0') ? digits.slice(1) : digits;
+  v.email = v.email.toLowerCase();
+  const errs = {};
+  if(v.name.length < 2) errs.name = 'Please enter your name';
+  if(!/^\d{10}$/.test(phone)) errs.phone = 'Please enter a valid 10-digit number';
+  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v.email)) errs.email = 'Please enter a valid email';
+  if(v.location.length < 2) errs.location = 'Please enter your city';
+  inputs.forEach(i => { const f = i.closest('.f'); f.classList.toggle('err', !!errs[i.name]); f.querySelector('em').textContent = errs[i.name] || ''; });
+  if(Object.keys(errs).length){ activate(inputs.find(i => errs[i.name])); return null; }
+  return {name:v.name, phone, email:v.email, location:v.location};
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = validate(); if(!d){ SFX.bad(); return; }
+  SFX.go(); player = savePlayer(d);
+  closeReg(); show('choose');
+});
+$('#regBack').addEventListener('click', () => { SFX.tap(); closeReg(); resetIdle(); });
+
+function openReg(){
+  form.reset(); activeIn = null;
+  inputs.forEach(i => { const f = i.closest('.f'); f.classList.remove('err'); f.querySelector('em').textContent = ''; });
+  regOpen = true; reg.classList.add('show'); reg.setAttribute('aria-hidden', 'false'); resetIdle();
+  setTimeout(() => { if(regOpen) activate(inputs[0]); }, 450);
+}
+function closeReg(){
+  regOpen = false; document.activeElement?.blur?.();
+  reg.classList.remove('show', 'kb'); reg.setAttribute('aria-hidden', 'true');
+}
+
+/* staff: press and hold the KAPIVA logo on the title screen for 3s to download all entries from this device as CSV */
+place($('#adminHot'), [1428,18,194,64], SLIDES.home);
+let holdT = 0;
+$('#adminHot').addEventListener('pointerdown', () => { holdT = setTimeout(exportCSV, 3000); });
+['pointerup','pointerleave','pointercancel'].forEach(t => $('#adminHot').addEventListener(t, () => clearTimeout(holdT)));
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3500); }
+function exportCSV(){
+  const a = store.get('karch', {players:[], plays:[]}), pending = store.get('kq', []).length;
+  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const when = t => new Date(t).toLocaleString();
+  const rows = [['Registered','Name','Contact number','Email','Location','Product','Score','Out of','Wrong picks','Wrong ingredients','Missed ingredients','Played']];
+  for(const p of a.players){
+    const plays = a.plays.filter(x => x.playerId === p.id);
+    if(!plays.length) rows.push([when(p.createdAt), p.name, p.phone, p.email, p.location, '', '', '', '', '', '', '']);
+    for(const x of plays) rows.push([when(p.createdAt), p.name, p.phone, p.email, p.location, x.productName, x.score, x.total, x.wrongCount, x.wrongPicks, x.missed, when(x.createdAt)]);
+  }
+  const csv = '﻿' + rows.map(r => r.map(esc).join(',')).join('\r\n');
+  const link = el('a'); link.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  link.download = `kapiva-registrations-${new Date().toISOString().slice(0,10)}.csv`; document.body.appendChild(link); link.click(); link.remove();
+  toast(`Exported ${a.players.length} players · ${pending ? pending + ' waiting to sync' : 'all synced'}`);
+  flush();
+}
 
 setupFrame($('#f-choose'), SLIDES.choose);
 let choosing = false;
@@ -369,7 +605,7 @@ for(const [pid, r] of Object.entries(CARDS)){
 /* ---------------- stage scaling ---------------- */
 const stage = $('#stage');
 let S = 1;
-function fit(){ S = Math.min(innerWidth/STAGE_W, innerHeight/STAGE_H); stage.style.setProperty('--s', S); }
+function fit(){ S = Math.min(innerWidth/STAGE_W, innerHeight/STAGE_H); document.documentElement.style.setProperty('--s', S); }
 addEventListener('resize', fit); fit();
 function toStage(cx, cy){ const r = stage.getBoundingClientRect(); return [(cx-r.left)/S, (cy-r.top)/S]; }
 
@@ -653,6 +889,7 @@ function stopGame(){
 function showResult(){
   const pid = game.pid, s = SLIDES[pid], P = game.P, total = game.correct.size, got = game.caught.length;
   const f = $('#f-result');
+  savePlay();
   f.querySelectorAll('.pill,.msg,.rbtns,.hot').forEach(e=>e.remove());
   setupFrame(f, s);
   $('#rImg').src = `assets/screens/result-${pid}.webp`;
