@@ -475,7 +475,7 @@ function savePlay(){
   enqueue(`plays/${uid()}`, {
     playerId:player.id, name:player.name, product:game.pid, productName:P.title,
     score:game.caught.length, total:game.correct.size, wrongCount:game.wrong.length,
-    wrongPicks:game.wrong.map(name).join(', '), missed:P.ings.filter(i=>!game.caught.includes(i)).map(name).join(', '),
+    wrongPicks:game.wrong.map(name).join(', '), missed:P.ings.filter(i=>!game.caught.includes(i)).map(name).join(', '), secondsLeft:Math.max(0, Math.round(game.left||0)),
     createdAt:{'.sv':'timestamp'}, localTime:new Date().toString().slice(0, 24), device:DEVICE,
   });
 }

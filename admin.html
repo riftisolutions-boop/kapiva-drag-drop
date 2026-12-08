@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kapiva · Science Of — Leaderboard</title>
+<style>
+  :root{--cream:#fcf4ec;--card:#fffdf9;--green:#5d7a06;--green-d:#3f5503;--green-l:#eef3d6;--ink:#17190f;--mute:#7b7466;
+    --line:#ece2d0;--red:#d64b3a;--gold:#d9a21b;--silver:#9aa3ad;--bronze:#b86f3a;--ease:cubic-bezier(.22,.61,.36,1)}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:radial-gradient(1400px 700px at 15% -10%,#fffaf3,var(--cream) 60%) fixed;color:var(--ink);
+    font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+  .hidden{display:none!important}
+
+  /* login */
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .lcard{width:min(440px,100%);background:var(--card);border-radius:28px;padding:38px 36px;box-shadow:0 30px 80px rgba(60,45,10,.16)}
+  .lcard img{height:40px}
+  .lcard h1{margin:22px 0 4px;font-size:30px}
+  .lcard p{margin:0 0 22px;color:var(--mute)}
+  .fld{display:block;margin-bottom:14px}
+  .fld span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mute);margin:0 0 6px 2px;text-transform:uppercase}
+  .fld input{width:100%;height:52px;border-radius:14px;border:2px solid var(--line);background:#fffaf2;padding:0 16px;font-size:17px;outline:none}
+  .fld input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(93,122,6,.14)}
+  .btn{height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,background .2s}
+  .btn:active{transform:scale(.97)}
+  .btn.p{background:var(--green);color:#fff;box-shadow:0 8px 18px rgba(93,122,6,.28)}
+  .btn.s{background:#fff;color:var(--green);box-shadow:inset 0 0 0 2px rgba(93,122,6,.35)}
+  .btn.full{width:100%;justify-content:center;height:54px;font-size:17px;margin-top:6px}
+  .err{color:var(--red);font-weight:600;min-height:22px;margin-top:10px;font-size:14px}
+
+  /* app shell */
+  #app{max-width:1440px;margin:0 auto;padding:26px 32px 60px}
+  header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  header img{height:38px}
+  header .t{display:flex;flex-direction:column}
+  header .t small{font-weight:800;letter-spacing:.12em;font-size:12px;color:var(--green)}
+  header .t b{font-size:26px;line-height:1.1}
+  .live{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-left:6px;background:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .live i{width:9px;height:9px;border-radius:50%;background:#59b33b;box-shadow:0 0 0 0 rgba(89,179,59,.6);animation:ping 2s infinite}
+  .live.off i{background:#c9a33a;animation:none}
+  @keyframes ping{70%{box-shadow:0 0 0 8px rgba(89,179,59,0)}100%{box-shadow:0 0 0 0 rgba(89,179,59,0)}}
+  header .sp{flex:1}
+  .tabs{display:flex;gap:6px;background:#fff;padding:5px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin:22px 0 18px;width:max-content}
+  .tabs button{padding:10px 20px;border-radius:999px;font-weight:700;color:var(--mute)}
+  .tabs button.on{background:var(--green);color:#fff}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .chip{padding:9px 16px;border-radius:999px;background:#fff;font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1.5px var(--line);transition:all .2s}
+  .chip.on{background:var(--green-l);box-shadow:inset 0 0 0 2px var(--green);color:var(--green-d)}
+  .chip em{font-style:normal;color:var(--mute);font-weight:500;margin-left:4px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .stat{background:var(--card);border-radius:20px;padding:16px 20px;box-shadow:0 6px 20px rgba(60,45,10,.06)}
+  .stat small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+  .stat b{font-size:34px;line-height:1.2}
+
+  /* podium */
+  .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:18px;align-items:end;margin-bottom:22px}
+  .pod{background:var(--card);border-radius:26px;padding:22px 20px 20px;text-align:center;position:relative;box-shadow:0 14px 40px rgba(60,45,10,.1);
+    animation:rise .6s var(--ease) both}
+  .pod.r1{padding-top:34px;background:linear-gradient(180deg,#fff8e3,var(--card) 60%);box-shadow:0 18px 50px rgba(217,162,27,.25),inset 0 0 0 2px rgba(217,162,27,.45)}
+  .pod.r2{animation-delay:.1s} .pod.r3{animation-delay:.2s}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}}
+  .medal{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+  .r1 .medal{width:70px;height:70px;font-size:30px;background:radial-gradient(circle at 35% 30%,#ffe08a,var(--gold));box-shadow:0 8px 20px rgba(217,162,27,.45)}
+  .r2 .medal{background:radial-gradient(circle at 35% 30%,#e8edf1,var(--silver))}
+  .r3 .medal{background:radial-gradient(circle at 35% 30%,#f1b88d,var(--bronze))}
+  .pod .nm{font-size:22px;font-weight:800;line-height:1.15;word-break:break-word}
+  .r1 .nm{font-size:27px}
+  .pod .loc{color:var(--mute);font-size:14px;margin-top:2px}
+  .pod .sc{margin-top:12px;font-size:36px;font-weight:800;color:var(--green)}
+  .r1 .sc{font-size:46px}
+  .pod .meta{font-size:13px;color:var(--mute)}
+  .pod.empty{opacity:.45}
+
+  /* rows */
+  .board{background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(60,45,10,.07);overflow:hidden}
+  .row{display:grid;grid-template-columns:64px 1.7fr 1.2fr 110px 1.2fr 90px 100px 120px;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--line)}
+  .row.h{border-top:0;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;background:#fbf6ee}
+  .row.new{animation:flash 2.4s var(--ease)}
+  @keyframes flash{0%,30%{background:#eef6cf}100%{background:transparent}}
+  .rk{width:40px;height:40px;border-radius:12px;background:#f3ecdf;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .who{display:flex;align-items:center;gap:12px;min-width:0}
+  .av{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px}
+  .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who small{color:var(--mute)}
+  .pr{font-size:14px;font-weight:600}
+  .scr{font-weight:800;font-size:20px}
+  .bar{height:10px;border-radius:99px;background:#efe7d8;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8db32a,var(--green))}
+  .pct{font-size:12px;color:var(--mute);margin-top:3px}
+  .wr{font-weight:700;color:var(--red)} .wr.z{color:#9db06a}
+  .tm{font-size:14px;color:var(--mute)}
+  .emptymsg{padding:50px 20px;text-align:center;color:var(--mute)}
+
+  /* registrations */
+  .tools{display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+  .tools input{height:46px;border-radius:999px;border:2px solid var(--line);background:#fff;padding:0 18px;min-width:300px;outline:none}
+  .tools input:focus{border-color:var(--green)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(60,45,10,.07)}
+  th,td{text-align:left;padding:13px 16px;border-top:1px solid var(--line);font-size:14px;vertical-align:top}
+  th{border-top:0;background:#fbf6ee;font-size:12px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+  td a{color:var(--green-d);text-decoration:none}
+
+  /* big-screen display mode */
+  body.display header .btn, body.display .tabs, body.display #regView{display:none!important}
+  body.display #app{max-width:none;padding:2.2vw 3vw}
+  body.display header .t b{font-size:2.4vw} body.display header img{height:3vw}
+  body.display .chips .chip:not(.on){display:none}
+  body.display .chip.on{font-size:1.3vw;padding:.6vw 1.4vw}
+  body.display .stats{display:none}
+  body.display .row{grid-template-columns:5vw 2fr 1.2fr 7vw 1.4fr 6vw;font-size:1.25vw;padding:.9vw 1.6vw}
+  body.display .row > :nth-child(7), body.display .row > :nth-child(8){display:none}
+  body.display .rk,body.display .av{width:3vw;height:3vw;font-size:1.2vw}
+  body.display .scr{font-size:1.6vw}
+  body.display .pod .nm{font-size:1.8vw} body.display .pod.r1 .nm{font-size:2.2vw}
+  body.display .pod .sc{font-size:2.6vw} body.display .pod.r1 .sc{font-size:3.4vw}
+  body.display .pr{font-size:1.15vw} body.display .pct{font-size:.8vw} body.display .who small{font-size:1vw}
+  body.display .pod .loc,body.display .pod .meta{font-size:1vw} body.display .live{font-size:.9vw}
+  #exitDisplay{position:fixed;right:18px;bottom:18px;opacity:.25}
+  #exitDisplay:hover{opacity:1}
+
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .podium{grid-template-columns:1fr;}
+    .row{grid-template-columns:44px 1fr 70px;}
+    .row > :nth-child(3), .row > :nth-child(5), .row > :nth-child(6), .row > :nth-child(7), .row > :nth-child(8){display:none}
+    #app{padding:18px 14px 40px}
+    table{display:block;overflow-x:auto}
+  }
+</style>
+</head>
+<body>
+
+<section id="login" class="hidden">
+  <form class="lcard" id="loginForm">
+    <img src="assets/logo.webp" alt="Kapiva">
+    <h1>Leaderboard admin</h1>
+    <p>Science Of · Ingredient Challenge</p>
+    <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="username" required></label>
+    <label class="fld"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn p full" type="submit" id="loginBtn">Sign in</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</section>
+
+<div id="app" class="hidden">
+  <header>
+    <img src="assets/logo.webp" alt="Kapiva">
+    <div class="t"><small>SCIENCE OF · INGREDIENT CHALLENGE</small><b>Leaderboard</b></div>
+    <div class="live" id="live"><i></i><span id="liveTxt">Connecting…</span></div>
+    <div class="sp"></div>
+    <button class="btn s" id="btnDisplay" title="Full-screen view for a big screen">⛶ Display mode</button>
+    <button class="btn s" id="btnCsv">⤓ Export CSV</button>
+    <button class="btn s" id="btnOut">Sign out</button>
+  </header>
+
+  <div class="tabs"><button class="on" data-tab="lb">🏆 Leaderboard</button><button data-tab="reg">Registrations</button></div>
+
+  <div id="lbView">
+    <div class="chips" id="chips"></div>
+    <div class="stats" id="stats"></div>
+    <div class="podium" id="podium"></div>
+    <div class="board" id="board"></div>
+  </div>
+
+  <div id="regView" class="hidden">
+    <div class="tools"><input id="q" placeholder="Search name, phone, email or city…"><span id="regCount" class="tm"></span></div>
+    <div id="regTable"></div>
+  </div>
+</div>
+<button class="btn s hidden" id="exitDisplay">Exit display</button>
+
+<script>
+(() => {
+'use strict';
+const API_KEY = 'AIzaSyDqHSnM0tAolErwsDscL3aWW41o2OboKjY';
+const DB = 'https://kapiva-drag-drop-default-rtdb.asia-southeast1.firebasedatabase.app';
+const POLL_MS = 8000;
+const PRODUCTS = {shilajit:'Shilajit Gold Resin', cholest:'Cholest Fit Juice', liver:'Liver Care Juice', bp:'BP Xpert Juice', artho:'Artho Sure Juice', dia:'Dia Free Juice'};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- auth (Firebase Auth REST) ---------- */
+let session = JSON.parse(localStorage.getItem('kadmin') || 'null');
+const saveSession = s => { session = s; s ? localStorage.setItem('kadmin', JSON.stringify(s)) : localStorage.removeItem('kadmin'); };
+async function signIn(email, password){
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`,
+    {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email, password, returnSecureToken:true})});
+  const d = await r.json();
+  if(!r.ok) throw new Error(d.error?.message || 'Sign-in failed');
+  saveSession({token:d.idToken, refresh:d.refreshToken, exp:Date.now() + (+d.expiresIn - 60)*1000, email:d.email});
+}
+async function token(){
+  if(!session) throw new Error('signed-out');
+  if(Date.now() < session.exp) return session.token;
+  const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${API_KEY}`,
+    {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:`grant_type=refresh_token&refresh_token=${encodeURIComponent(session.refresh)}`});
+  const d = await r.json();
+  if(!r.ok) { saveSession(null); throw new Error('signed-out'); }
+  saveSession({...session, token:d.id_token, refresh:d.refresh_token, exp:Date.now() + (+d.expires_in - 60)*1000});
+  return session.token;
+}
+const friendly = m => /INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(m) ? 'Wrong email or password.' :
+  /TOO_MANY/.test(m) ? 'Too many attempts — please wait a minute.' : m;
+
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), b = $('#loginBtn');
+  b.disabled = true; b.textContent = 'Signing in…'; $('#loginErr').textContent = '';
+  try { await signIn(f.get('email').trim(), f.get('password')); start(); }
+  catch(err){ $('#loginErr').textContent = friendly(err.message); }
+  finally { b.disabled = false; b.textContent = 'Sign in'; }
+});
+$('#btnOut').addEventListener('click', () => { saveSession(null); stop(); showLogin(); });
+
+/* ---------- data ---------- */
+let players = {}, plays = {}, seen = null, pollT = 0, lastOk = 0, filter = 'all', tab = 'lb';
+async function load(){
+  try{
+    const t = await token();
+    const [pr, pl] = await Promise.all([fetch(`${DB}/players.json?auth=${t}`), fetch(`${DB}/plays.json?auth=${t}`)]);
+    if(pr.status === 401 || pl.status === 401){ saveSession(null); stop(); showLogin('This account is not allowed to view the leaderboard.'); return; }
+    if(!pr.ok || !pl.ok) throw new Error('db');
+    players = (await pr.json()) || {}; plays = (await pl.json()) || {};
+    lastOk = Date.now(); render();
+  } catch(e){
+    if(e.message === 'signed-out'){ stop(); showLogin(); return; }
+    $('#live').classList.add('off');
+  }
+}
+function stop(){ clearInterval(pollT); }
+function start(){
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  load(); stop(); pollT = setInterval(() => { if(!document.hidden) load(); }, POLL_MS);
+}
+function showLogin(msg){ $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#loginErr').textContent = msg || ''; }
+setInterval(() => {
+  if(!lastOk) return;
+  const s = Math.round((Date.now() - lastOk)/1000);
+  $('#live').classList.toggle('off', s > 30);
+  $('#liveTxt').textContent = s > 30 ? `Offline · last update ${s}s ago` : `Live · updated ${s < 2 ? 'just now' : s + 's ago'}`;
+}, 1000);
+
+/* ---------- ranking ---------- */
+// best = highest accuracy, then fewer wrong picks, then more time left, then earliest
+const better = (a, b) => (b.score/b.total - a.score/a.total) || ((a.wrongCount||0) - (b.wrongCount||0)) || ((b.secondsLeft||0) - (a.secondsLeft||0)) || (a.createdAt - b.createdAt);
+function leaderboard(){
+  const best = new Map();
+  for(const [id, p] of Object.entries(plays)){
+    if(filter !== 'all' && p.product !== filter) continue;
+    const cur = best.get(p.playerId);
+    if(!cur || better(p, cur) < 0) best.set(p.playerId, {...p, id});
+  }
+  const rounds = {}; Object.values(plays).forEach(p => { if(filter==='all' || p.product===filter) rounds[p.playerId] = (rounds[p.playerId]||0) + 1; });
+  return [...best.values()].sort(better).map(p => ({...p, player:players[p.playerId] || {name:p.name}, rounds:rounds[p.playerId]}));
+}
+const COLORS = ['#5d7a06','#2f7d6b','#b86f3a','#7a5aa6','#c24d6b','#3a6fb8','#8a6d12','#4f8a2b'];
+const avatar = n => { const s = String(n||'?').trim(); const h = [...s].reduce((a,c) => a + c.charCodeAt(0), 0);
+  const ini = s.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase() || '?';
+  return `<div class="av" style="background:${COLORS[h % COLORS.length]}">${esc(ini)}</div>`; };
+const time = t => t ? new Date(t).toLocaleString([], {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}) : '';
+
+/* ---------- render ---------- */
+function render(){
+  const all = Object.values(plays);
+  const counts = {all:all.length}; all.forEach(p => counts[p.product] = (counts[p.product]||0) + 1);
+  $('#chips').innerHTML = [['all','All products'], ...Object.entries(PRODUCTS)].map(([k, n]) =>
+    `<button class="chip ${filter===k?'on':''}" data-f="${k}">${esc(n)}<em>${counts[k]||0}</em></button>`).join('');
+
+  const lb = leaderboard();
+  const scoped = filter==='all' ? all : all.filter(p => p.product===filter);
+  const avg = scoped.length ? Math.round(scoped.reduce((s,p) => s + p.score/p.total, 0) / scoped.length * 100) : 0;
+  const perfect = scoped.filter(p => p.score===p.total && !p.wrongCount).length;
+  $('#stats').innerHTML = [['Doctors registered', Object.keys(players).length], ['Rounds played', scoped.length], ['Average score', avg + '%'], ['Flawless rounds', perfect]]
+    .map(([k, v]) => `<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('');
+
+  const pod = i => { const p = lb[i];
+    if(!p) return `<div class="pod r${i+1} empty"><div class="medal">${i+1}</div><div class="nm">—</div><div class="loc">Waiting for a player</div></div>`;
+    return `<div class="pod r${i+1}"><div class="medal">${i+1}</div><div class="nm">${esc(p.player.name)}</div><div class="loc">${esc(p.player.location||'')}</div>
+      <div class="sc">${p.score}/${p.total}</div><div class="meta">${esc(filter==='all' ? PRODUCTS[p.product] : '')}${p.wrongCount ? ` · ${p.wrongCount} wrong` : ' · no wrong picks'}${p.secondsLeft ? ` · ${p.secondsLeft}s left` : ''}</div></div>`; };
+  $('#podium').innerHTML = pod(1) + pod(0) + pod(2);
+
+  const fresh = new Set(seen ? lb.map(p => p.id).filter(id => !seen.has(id)) : []);
+  seen = new Set(Object.keys(plays));
+  $('#board').innerHTML = `<div class="row h"><div>#</div><div>Doctor</div><div>Product</div><div>Score</div><div>Accuracy</div><div>Wrong</div><div>Time left</div><div>Played</div></div>` +
+    (lb.length ? lb.map((p, i) => `
+    <div class="row ${fresh.has(p.id)?'new':''}">
+      <div><div class="rk">${i+1}</div></div>
+      <div class="who">${avatar(p.player.name)}<div style="min-width:0"><b>${esc(p.player.name)}</b><small>${esc(p.player.location||'')}${p.rounds>1?` · ${p.rounds} rounds`:''}</small></div></div>
+      <div class="pr">${esc(PRODUCTS[p.product]||p.product)}</div>
+      <div class="scr">${p.score}/${p.total}</div>
+      <div><div class="bar"><i style="width:${Math.round(p.score/p.total*100)}%"></i></div><div class="pct">${Math.round(p.score/p.total*100)}%</div></div>
+      <div class="wr ${p.wrongCount?'':'z'}">${p.wrongCount||0}</div>
+      <div class="tm">${p.secondsLeft ? p.secondsLeft + 's' : '—'}</div>
+      <div class="tm">${time(p.createdAt)}</div>
+    </div>`).join('') : `<div class="emptymsg">No rounds played${filter==='all'?'':' for this product'} yet.</div>`);
+
+  renderReg();
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if(!b) return; filter = b.dataset.f; seen = null; render(); });
+
+function regRows(){
+  const byPlayer = {}; Object.values(plays).forEach(p => (byPlayer[p.playerId] ||= []).push(p));
+  return Object.entries(players).map(([id, p]) => {
+    const ps = (byPlayer[id]||[]).sort(better);
+    return {id, ...p, rounds:ps.length, best:ps[0], products:[...new Set(ps.map(x => PRODUCTS[x.product]))].join(', ')};
+  }).sort((a, b) => (b.createdAt||0) - (a.createdAt||0));
+}
+function renderReg(){
+  const q = $('#q').value.trim().toLowerCase();
+  const rows = regRows().filter(r => !q || [r.name, r.phone, r.email, r.location].some(v => String(v||'').toLowerCase().includes(q)));
+  $('#regCount').textContent = `${rows.length} of ${Object.keys(players).length} doctors`;
+  $('#regTable').innerHTML = `<table><thead><tr><th>Doctor</th><th>Contact number</th><th>Email</th><th>Location</th><th>Registered</th><th>Rounds</th><th>Best score</th><th>Products played</th></tr></thead><tbody>` +
+    (rows.map(r => `<tr><td><b>${esc(r.name)}</b></td><td><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></td><td><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></td>
+      <td>${esc(r.location)}</td><td>${time(r.createdAt)}</td><td>${r.rounds}</td><td>${r.best ? `${r.best.score}/${r.best.total} · ${esc(PRODUCTS[r.best.product])}` : '—'}</td><td>${esc(r.products)}</td></tr>`).join('')
+     || `<tr><td colspan="8" class="emptymsg">No registrations yet.</td></tr>`) + `</tbody></table>`;
+}
+$('#q').addEventListener('input', renderReg);
+
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $('#lbView').classList.toggle('hidden', tab !== 'lb'); $('#regView').classList.toggle('hidden', tab !== 'reg');
+}));
+
+/* ---------- CSV ---------- */
+$('#btnCsv').addEventListener('click', () => {
+  const c = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = [['Rank (overall)','Name','Contact number','Email','Location','Registered','Product','Score','Out of','Accuracy %','Wrong picks','Wrong ingredients','Missed ingredients','Seconds left','Played']];
+  const savedFilter = filter; filter = 'all'; const rank = new Map(leaderboard().map((p, i) => [p.playerId, i+1])); filter = savedFilter;
+  const byPlayer = {}; Object.values(plays).forEach(p => (byPlayer[p.playerId] ||= []).push(p));
+  for(const [id, p] of Object.entries(players)){
+    const ps = byPlayer[id] || [];
+    const base = [rank.get(id) || '', p.name, p.phone, p.email, p.location, time(p.createdAt)];
+    if(!ps.length) rows.push([...base, '', '', '', '', '', '', '', '', '']);
+    ps.forEach(x => rows.push([...base, PRODUCTS[x.product], x.score, x.total, Math.round(x.score/x.total*100), x.wrongCount, x.wrongPicks, x.missed, x.secondsLeft ?? '', time(x.createdAt)]));
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.map(c).join(',')).join('\r\n')], {type:'text/csv'}));
+  a.download = `kapiva-leaderboard-${new Date().toISOString().slice(0,10)}.csv`; a.click();
+});
+
+/* ---------- display mode (big screen): rotates All -> each product with rounds ---------- */
+let rotT = 0;
+$('#btnDisplay').addEventListener('click', () => {
+  document.body.classList.add('display'); $('#exitDisplay').classList.remove('hidden');
+  document.documentElement.requestFullscreen?.().catch(() => {});
+  tab = 'lb'; $('#lbView').classList.remove('hidden'); $('#regView').classList.add('hidden');
+  rotT = setInterval(() => {
+    const keys = ['all', ...Object.keys(PRODUCTS).filter(k => Object.values(plays).some(p => p.product === k))];
+    filter = keys[(keys.indexOf(filter) + 1) % keys.length]; seen = null; render();
+  }, 12000);
+});
+const exitDisplay = () => { document.body.classList.remove('display'); $('#exitDisplay').classList.add('hidden'); clearInterval(rotT); if(document.fullscreenElement) document.exitFullscreen(); };
+$('#exitDisplay').addEventListener('click', exitDisplay);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') exitDisplay(); });
+
+session ? start() : showLogin();
+})();
+</script>
+</body>
+</html>

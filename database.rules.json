@@ -3,6 +3,7 @@
     ".read": false,
     ".write": false,
     "players": {
+      ".read": "auth != null && auth.uid === '4Si9A6jniCeG53Q9h8IbCfR4XDL2'",
       "$id": {
         ".write": "!data.exists()",
         ".validate": "newData.hasChildren(['name', 'phone', 'email', 'location', 'createdAt'])",
@@ -17,6 +18,7 @@
       }
     },
     "plays": {
+      ".read": "auth != null && auth.uid === '4Si9A6jniCeG53Q9h8IbCfR4XDL2'",
       "$id": {
         ".write": "!data.exists()",
         ".validate": "newData.hasChildren(['playerId', 'product', 'score', 'total', 'createdAt'])",
@@ -29,6 +31,7 @@
         "wrongCount": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20" },
         "wrongPicks": { ".validate": "newData.isString() && newData.val().length <= 400" },
         "missed": { ".validate": "newData.isString() && newData.val().length <= 400" },
+        "secondsLeft": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 45" },
         "createdAt": { ".validate": "newData.isNumber() && newData.val() <= now" },
         "localTime": { ".validate": "newData.isString() && newData.val().length <= 40" },
         "device": { ".validate": "newData.isString() && newData.val().length <= 40" },
