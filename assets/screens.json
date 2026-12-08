@@ -1,0 +1,84 @@
+{
+  "home": {
+    "w": 1672,
+    "h": 941,
+    "bg": "#fbf4f0"
+  },
+  "choose": {
+    "w": 1774,
+    "h": 887,
+    "bg": "#fdf5ee"
+  },
+  "result-shilajit": {
+    "w": 1774,
+    "h": 887,
+    "bg": "#fef2ea",
+    "pill": {
+      "x": 701,
+      "y": 406,
+      "w": 373,
+      "h": 125,
+      "color": "#ffffff"
+    }
+  },
+  "result-cholest": {
+    "w": 1774,
+    "h": 887,
+    "bg": "#fcf1e9",
+    "pill": {
+      "x": 509,
+      "y": 310,
+      "w": 385,
+      "h": 148,
+      "color": "#fefdfc"
+    }
+  },
+  "result-liver": {
+    "w": 1774,
+    "h": 887,
+    "bg": "#fcf2ec",
+    "pill": {
+      "x": 643,
+      "y": 334,
+      "w": 349,
+      "h": 137,
+      "color": "#758d1d"
+    }
+  },
+  "result-bp": {
+    "w": 1672,
+    "h": 941,
+    "bg": "#fdf3eb",
+    "pill": {
+      "x": 566,
+      "y": 298,
+      "w": 342,
+      "h": 144,
+      "color": "#fefdfc"
+    }
+  },
+  "result-artho": {
+    "w": 1672,
+    "h": 941,
+    "bg": "#fcf2e9",
+    "pill": {
+      "x": 546,
+      "y": 318,
+      "w": 348,
+      "h": 145,
+      "color": "#fbfdfc"
+    }
+  },
+  "result-dia": {
+    "w": 1672,
+    "h": 941,
+    "bg": "#fdf1ea",
+    "pill": {
+      "x": 499,
+      "y": 340,
+      "w": 330,
+      "h": 143,
+      "color": "#83924f"
+    }
+  }
+}

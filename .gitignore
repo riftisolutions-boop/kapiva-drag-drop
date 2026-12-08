@@ -1,0 +1,4 @@
+# >100 MB design source, GitHub rejects it
+*.psd
+.firebase/
+__pycache__/
