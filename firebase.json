@@ -8,6 +8,8 @@
       "firebase.json",
       "database.rules.json",
       "**/.*",
+      "**/.*/**",
+      "*.log",
       "**/node_modules/**",
       "tools/**",
       "Kapiva */**",
