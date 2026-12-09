@@ -1,4 +1,4 @@
-﻿"""Builds optimized game assets into ../assets from the source artwork.
+"""Builds optimized game assets into ../assets from the source artwork.
 
 Run from anywhere:  python tools/build_assets.py
 Originals are never modified.
@@ -52,19 +52,19 @@ INGREDIENTS = {
     "gudmar": "Kapiva Dia Free Juice/Gudmar.png",
     "kutki": "Kapiva Dia Free Juice/Kutki.png",
     # Liver Care folder is empty: crop these from its result slide.
-    "bhui-amla": ("crop", "Kapiva Liver Care Juice.png", (1150, 341, 1372, 404)),
-    "kalmegh": ("crop", "Kapiva Liver Care Juice.png", (1145, 433, 1372, 497)),
-    "turmeric": ("crop", "Kapiva Liver Care Juice.png", (1150, 527, 1372, 592)),
+    "bhui-amla": ("crop", "Kapiva Liver Care Juice.png", (1080, 357, 1290, 432)),
+    "kalmegh": ("crop", "Kapiva Liver Care Juice.png", (1075, 452, 1290, 530)),
+    "turmeric": ("crop", "Kapiva Liver Care Juice.png", (1080, 553, 1290, 632)),
 }
 
-# Product art cropped from the product chooser (2.png, 1774x887)
+# Product art cropped from the product chooser (2.png, 1672x941)
 PRODUCTS = {
-    "shilajit": (70, 325, 350, 545),
-    "cholest": (700, 290, 840, 548),
-    "liver": (1230, 295, 1455, 548),
-    "bp": (95, 582, 335, 852),
-    "artho": (672, 582, 900, 852),
-    "dia": (1232, 582, 1460, 852),
+    "shilajit": (80, 355, 315, 560),
+    "cholest": (615, 328, 835, 572),
+    "liver": (1155, 322, 1375, 576),
+    "bp": (100, 600, 305, 852),
+    "artho": (640, 600, 835, 852),
+    "dia": (1170, 600, 1360, 852),
 }
 
 SCREENS = {
@@ -80,12 +80,12 @@ SCREENS = {
 
 # Search windows (x0, x1, y0, y1) for the green score pill on each result slide
 PILL_SEARCH = {
-    "result-shilajit": (692, 1100, 380, 560),
-    "result-cholest": (480, 920, 290, 480),
-    "result-liver": (620, 1000, 310, 490),
-    "result-bp": (540, 930, 280, 460),
-    "result-artho": (520, 920, 300, 480),
-    "result-dia": (480, 830, 320, 500),
+    "result-shilajit": (650, 1030, 400, 590),
+    "result-cholest": (495, 865, 305, 505),
+    "result-liver": (598, 930, 330, 520),
+    "result-bp": (550, 925, 280, 460),
+    "result-artho": (530, 910, 300, 480),
+    "result-dia": (485, 828, 320, 505),
 }
 
 
@@ -200,6 +200,6 @@ if __name__ == "__main__":
     build_ingredients()
     build_products()
     build_screens()
-    logo = Image.open(os.path.join(ROOT, "1.png")).convert("RGB").crop((1428, 20, 1620, 80))
+    logo = Image.open(os.path.join(ROOT, "1.png")).convert("RGB").crop((1405, 26, 1618, 99))
     logo.resize((logo.width * 2, logo.height * 2), Image.LANCZOS).save(os.path.join(OUT, "logo.webp"), "WEBP", quality=92)
     print("done ->", OUT)

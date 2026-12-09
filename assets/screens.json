@@ -2,83 +2,83 @@
   "home": {
     "w": 1672,
     "h": 941,
-    "bg": "#fbf4f0"
+    "bg": "#fcf4ee"
   },
   "choose": {
-    "w": 1774,
-    "h": 887,
-    "bg": "#fdf5ee"
+    "w": 1672,
+    "h": 941,
+    "bg": "#fdf2ec"
   },
   "result-shilajit": {
-    "w": 1774,
-    "h": 887,
-    "bg": "#fef2ea",
+    "w": 1672,
+    "h": 941,
+    "bg": "#fdf0e9",
     "pill": {
-      "x": 701,
-      "y": 406,
-      "w": 373,
-      "h": 125,
-      "color": "#ffffff"
+      "x": 661,
+      "y": 431,
+      "w": 351,
+      "h": 133,
+      "color": "#fefffd"
     }
   },
   "result-cholest": {
-    "w": 1774,
-    "h": 887,
-    "bg": "#fcf1e9",
+    "w": 1672,
+    "h": 941,
+    "bg": "#fef2ea",
     "pill": {
-      "x": 509,
-      "y": 310,
-      "w": 385,
-      "h": 148,
-      "color": "#fefdfc"
+      "x": 512,
+      "y": 328,
+      "w": 332,
+      "h": 158,
+      "color": "#fdfcff"
     }
   },
   "result-liver": {
-    "w": 1774,
-    "h": 887,
-    "bg": "#fcf2ec",
+    "w": 1672,
+    "h": 941,
+    "bg": "#fdf5f1",
     "pill": {
-      "x": 643,
-      "y": 334,
-      "w": 349,
-      "h": 137,
-      "color": "#758d1d"
+      "x": 606,
+      "y": 354,
+      "w": 311,
+      "h": 145,
+      "color": "#9eab64"
     }
   },
   "result-bp": {
     "w": 1672,
     "h": 941,
-    "bg": "#fdf3eb",
+    "bg": "#fdf5ef",
     "pill": {
       "x": 566,
       "y": 298,
-      "w": 342,
+      "w": 343,
       "h": 144,
-      "color": "#fefdfc"
+      "color": "#fffffd"
     }
   },
   "result-artho": {
     "w": 1672,
     "h": 941,
-    "bg": "#fcf2e9",
+    "bg": "#fbf1e9",
     "pill": {
       "x": 546,
       "y": 318,
       "w": 348,
       "h": 145,
-      "color": "#fbfdfc"
+      "color": "#fdfef7"
     }
   },
   "result-dia": {
     "w": 1672,
     "h": 941,
-    "bg": "#fdf1ea",
+    "bg": "#fdf2ec",
     "pill": {
-      "x": 499,
+      "x": 498,
       "y": 340,
-      "w": 330,
-      "h": 143,
-      "color": "#83924f"
+      "w": 315,
+      "h": 144,
+      "color": "#647f04"
     }
   }
 }

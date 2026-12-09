@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -336,24 +336,24 @@ const PRODUCTS = {
 /* Slide geometry, in each slide's own pixels (measured by tools/build_assets.py + by eye). */
 const SLIDES = {
   home:{w:1672,h:941,bg:'#fbf4f0'},
-  choose:{w:1774,h:887,bg:'#fdf5ee'},
-  shilajit:{w:1774,h:887,bg:'#fef2ea', pill:[699,404,377,129],
-    msg:{r:[64,181,1000,46],bg:'#fdf5ee',fs:27,one:true}, hot:true,
-    play:[635,772,489,92], other:[1147,772,575,92]},
-  cholest:{w:1774,h:887,bg:'#fcf1e9', pill:[507,308,389,152], msg:{r:[583,598,322,112],bg:'#f1efcf',fs:25},
-    btns:[478,742,432,96]},
-  liver:{w:1774,h:887,bg:'#fcf2ec', pill:[641,332,353,141], msg:{r:[650,608,330,166],bg:'#fcf5f0',fs:27,center:true},
-    btns:[627,808,370,70]},
-  bp:{w:1672,h:941,bg:'#fdf3eb', pill:[564,296,346,148], msg:{r:[664,640,240,136],bg:'#f6f2d2',fs:22},
+  choose:{w:1672,h:941,bg:'#fcf4ee'},
+  shilajit:{w:1672,h:941,bg:'#fdf0e9', pill:[659,429,355,137],
+    msg:{r:[62,195,940,46],bg:'#fef3ee',fs:23,one:true}, hot:true,
+    play:[598,818,460,98], other:[1081,818,541,100]},
+  cholest:{w:1672,h:941,bg:'#fef2ea', pill:[510,326,336,162], msg:{r:[574,636,288,118],bg:'#f4efc8',fs:22},
+    btns:[940,886,600,50], bfs:22},
+  liver:{w:1672,h:941,bg:'#fdf5f1', pill:[604,352,315,149], msg:{r:[606,646,314,176],bg:'#fef6f2',fs:30,center:true},
+    btns:[592,856,342,66], bfs:20},
+  bp:{w:1672,h:941,bg:'#fdf5ef', pill:[564,296,347,148], msg:{r:[664,640,240,136],bg:'#fbf5d5',fs:22},
     btns:[566,808,344,104]},
-  artho:{w:1672,h:941,bg:'#fcf2e9', pill:[544,316,352,149], msg:{r:[640,648,252,142],bg:'#f6f1d3',fs:22},
+  artho:{w:1672,h:941,bg:'#fbf1e9', pill:[544,316,352,149], msg:{r:[640,648,252,142],bg:'#f6f2d4',fs:22},
     btns:[540,826,358,96]},
-  dia:{w:1672,h:941,bg:'#fdf1ea', pill:[497,338,334,147], msg:{r:[590,676,222,132],bg:'#f3f0cc',fs:22},
+  dia:{w:1672,h:941,bg:'#fdf2ec', pill:[496,338,319,148], msg:{r:[590,676,222,132],bg:'#f2efc9',fs:22},
     btns:[492,836,346,90]},
 };
 // product cards on 2.png
-const CARDS = {shilajit:[45,290,560,267],cholest:[621,290,532,267],liver:[1170,290,561,267],
-  bp:[45,577,560,288],artho:[621,577,532,288],dia:[1170,577,561,288]};
+const CARDS = {shilajit:[41,321,527,254],cholest:[585,321,501,254],liver:[1102,321,530,254],
+  bp:[41,593,527,273],artho:[585,593,501,273],dia:[1102,593,530,273]};
 
 /* ---------------- helpers ---------------- */
 const $ = s => document.querySelector(s);
@@ -566,7 +566,7 @@ function closeReg(){
 }
 
 /* staff: press and hold the KAPIVA logo on the title screen for 3s to download all entries from this device as CSV */
-place($('#adminHot'), [1428,18,194,64], SLIDES.home);
+place($('#adminHot'), [1405,26,212,72], SLIDES.home);
 let holdT = 0;
 $('#adminHot').addEventListener('pointerdown', () => { holdT = setTimeout(exportCSV, 3000); });
 ['pointerup','pointerleave','pointercancel'].forEach(t => $('#adminHot').addEventListener(t, () => clearTimeout(holdT)));
@@ -905,6 +905,7 @@ function showResult(){
     place(msg, m.r, s); msg.style.background = m.bg; msg.style.fontSize = fs(m.fs, s);
     msg.style.boxShadow = `0 0 ${fs(6,s)} ${fs(4,s)} ${m.bg}`;
     if(m.center) msg.style.textAlign = 'center', msg.style.justifyContent = 'center';
+    if(m.one) msg.style.whiteSpace = 'nowrap';
     f.appendChild(msg);
   }
 
@@ -915,7 +916,7 @@ function showResult(){
     const o = el('button','hot'); place(o, s.other, s); o.style.borderRadius='999px'; o.onclick = other; o.setAttribute('aria-label','Choose Another Product');
     f.append(a, o);
   } else {
-    const box = el('div','rbtns'); place(box, s.btns, s); box.style.fontSize = fs(Math.min(s.btns[3],64)*.31, s);
+    const box = el('div','rbtns'); place(box, s.btns, s); box.style.fontSize = fs(s.bfs || Math.min(s.btns[3],64)*.31, s);
     const bh = Math.min(s.btns[3], 64)/s.btns[3]*100;
     box.innerHTML = `<button class="rbtn p" style="height:${bh}%">↻ Play Again</button><button class="rbtn s" style="height:${bh}%">Other Product</button>`;
     const [a,o] = box.children; a.onclick = again; o.onclick = other;
