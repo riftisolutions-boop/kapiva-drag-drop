@@ -2,3 +2,5 @@
 *.psd
 .firebase/
 __pycache__/
+firebase-debug.log
+*-debug.log
