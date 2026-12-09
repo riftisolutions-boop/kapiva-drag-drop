@@ -277,7 +277,7 @@
     </div>
     <div id="panel">
       <div id="timer"><svg viewBox="0 0 150 150"><circle class="trk" cx="75" cy="75" r="62"/><circle class="bar" id="tBar" cx="75" cy="75" r="62"/></svg>
-        <div class="num"><b id="tNum">45</b><span>SECONDS</span></div></div>
+        <div class="num"><b id="tNum">30</b><span>SECONDS</span></div></div>
       <div id="jar"><div class="ring"></div><div class="plate"></div><img id="gProd" alt=""><div class="tag">Drop here</div></div>
       <div id="found"><div class="lbl">INGREDIENTS FOUND</div><div class="cnt"><em id="fNum">0</em> / <span id="fTot">0</span></div></div>
       <div id="slots"></div>
@@ -297,7 +297,7 @@
 <script>
 (() => {
 'use strict';
-const GAME_SECONDS = 45;
+const GAME_SECONDS = 30;
 const STAGE_W = 1920, STAGE_H = 1080;
 const IDLE_RESET_MS = 90000;           // return to the title screen after 90s untouched (kiosk)
 const REVIEW_AUTO_MS = 14000;          // review screen auto-advances to the score slide
@@ -681,20 +681,20 @@ async function countdown(){
 function setTimer(sec, frac){
   $('#tNum').textContent = Math.ceil(sec);
   $('#tBar').style.strokeDashoffset = CIRC*(1-frac);
-  const t = $('#timer'); t.classList.toggle('warn', sec<=15 && sec>10); t.classList.toggle('crit', sec<=10);
+  const t = $('#timer'); t.classList.toggle('warn', sec<=10 && sec>5); t.classList.toggle('crit', sec<=5);
 }
 
 function run(){
   game.running = true; clearTimeout(idleT);
   const t0 = performance.now();
   let last = t0, lastSec = GAME_SECONDS;
-  // the clock is wall-time based, so slow devices / throttled frames never stretch the 45 seconds
+  // the clock is wall-time based, so slow devices / throttled frames never stretch the round
   const clock = () => {
     if(!game.running) return false;
     game.t = (performance.now()-t0)/1000; game.left = Math.max(0, GAME_SECONDS - game.t);
     setTimer(game.left, game.left/GAME_SECONDS);
     const sec = Math.ceil(game.left);
-    if(sec !== lastSec){ lastSec = sec; if(sec<=10 && sec>0) SFX.tick(); }
+    if(sec !== lastSec){ lastSec = sec; if(sec<=5 && sec>0) SFX.tick(); }
     if(game.left <= 0){ finish('time'); return false; }
     return true;
   };
@@ -703,9 +703,9 @@ function run(){
   const loop = now => {
     if(!clock()) return;
     const dt = Math.max(0, Math.min(.05, (now-last)/1000)); last = Math.max(last, now);
-    const speed = 92 + 46*(game.t/GAME_SECONDS);                 // px/s, ramps up
-    const every = Math.max(.95, 1.35 - .4*(game.t/GAME_SECONDS)); // spawn interval
-    if(game.t - game.lastSpawn > every && game.onScreen.size < 7) spawn();
+    const speed = 100 + 50*(game.t/GAME_SECONDS);                 // px/s, ramps up
+    const every = Math.max(.75, 1.05 - .3*(game.t/GAME_SECONDS)); // spawn interval
+    if(game.t - game.lastSpawn > every && game.onScreen.size < 8) spawn();
     for(const it of game.items){
       if(it.drag || it.gone) continue;
       it.y += speed*it.k*dt; it.ph += dt*it.w;

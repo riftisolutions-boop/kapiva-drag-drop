@@ -151,10 +151,39 @@ def build_products():
         print("product", pid)
 
 
+# The artwork says "45 seconds"; the game runs for GAME_SECONDS. Box = the "45" digits (x0, y0, x1, baseline).
+GAME_SECONDS = 30
+TIME_TEXT = {"home": (369, 333, 408, 359), "choose": (593, 240, 631, 265)}
+FONT = "C:/Windows/Fonts/segoeuib.ttf"
+
+
+def patch_seconds(im, box):
+    """Paint over the baked-in '45' and write the current game length in the same green."""
+    from PIL import ImageDraw, ImageFont
+    x0, y0, x1, base = box
+    px = im.load()
+    ink = sorted((px[x, y] for x in range(x0, x1) for y in range(y0, base) if sum(px[x, y]) < 400),
+                 key=sum)
+    color = ink[len(ink) // 3] if ink else (80, 120, 20)
+    for x in range(x0, x1 + 1):                      # fill each column with a blend of the pixels above/below
+        top, bot = px[x, y0 - 3], px[x, base + 4]
+        for y in range(y0 - 1, base + 3):
+            t = (y - y0 + 1) / (base - y0 + 4)
+            px[x, y] = tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3))
+    size = int((base - y0) / 0.80)                   # sized to match the original digit height
+    d = ImageDraw.Draw(im)
+    font = ImageFont.truetype(FONT, size)
+    w = d.textlength(str(GAME_SECONDS), font=font)
+    d.text(((x0 + x1) / 2 - w / 2, base), str(GAME_SECONDS), font=font, fill=color, anchor="ls")
+    return im
+
+
 def build_screens():
     meta = {}
     for sid, src in SCREENS.items():
         im = Image.open(os.path.join(ROOT, src)).convert("RGB")
+        if sid in TIME_TEXT:
+            im = patch_seconds(im, TIME_TEXT[sid])
         im.save(os.path.join(SCR_OUT, f"{sid}.webp"), "WEBP", quality=92)
         m = {"w": im.width, "h": im.height, "bg": "#%02x%02x%02x" % im.getpixel((6, im.height // 2))}
         if sid in PILL_SEARCH:

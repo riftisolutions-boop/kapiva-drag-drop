@@ -31,7 +31,7 @@
         "wrongCount": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20" },
         "wrongPicks": { ".validate": "newData.isString() && newData.val().length <= 400" },
         "missed": { ".validate": "newData.isString() && newData.val().length <= 400" },
-        "secondsLeft": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 45" },
+        "secondsLeft": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 60" },
         "createdAt": { ".validate": "newData.isNumber() && newData.val() <= now" },
         "localTime": { ".validate": "newData.isString() && newData.val().length <= 40" },
         "device": { ".validate": "newData.isString() && newData.val().length <= 40" },
